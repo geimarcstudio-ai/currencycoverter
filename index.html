@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Currency Converter</title>
+    <!-- Use Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Title & Introduction -->
+        <div class="header-section">
+            <h1>Live Currency</h1>
+            <p>Convert global currencies instantly with real-time exchange rates.</p>
+        </div>
+
+        <!-- Calculator Layout -->
+        <div class="calc-layout glass-panel">
+            <div class="loading-overlay" id="loading-overlay">
+                <div class="spinner"></div>
+                <p>Fetching Live Rates...</p>
+            </div>
+            
+            <div class="converter-body">
+                <!-- From -->
+                <div class="input-block">
+                    <label>Amount (You Have)</label>
+                    <div class="input-row highlight-box">
+                        <select id="currency-from" class="currency-select"></select>
+                        <input type="number" id="amount-from" value="1" min="0" step="any">
+                    </div>
+                </div>
+
+                <!-- Swap Button -->
+                <div class="swap-container">
+                    <button id="swap-btn" class="swap-btn" aria-label="Swap Currencies">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="16 3 21 8 16 13"></polyline>
+                            <line x1="21" y1="8" x2="9" y2="8"></line>
+                            <polyline points="8 21 3 16 8 11"></polyline>
+                            <line x1="3" y1="16" x2="15" y2="16"></line>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- To -->
+                <div class="input-block">
+                    <label>Converted Amount (You Get)</label>
+                    <div class="input-row highlight-target">
+                        <select id="currency-to" class="currency-select"></select>
+                        <input type="number" id="amount-to" readonly>
+                    </div>
+                </div>
+
+                <!-- Rate info -->
+                <div class="rate-info" id="rate-info">
+                    Retrieving data...
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
